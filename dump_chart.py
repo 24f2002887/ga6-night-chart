@@ -655,8 +655,8 @@ def publish(result):
         src = f.read()
     with open(os.path.join(OUT, "extract.txt"), "w") as f:
         f.write("Reproducible extraction agent for GA6 'The chart without a CSV'.\n"
-                "Runs as a systemd service on an AWS server (polls every 30 s); .github/workflows/watch.yml\n"
-                "is a GitHub Actions backup that takes over if the server goes quiet.\n"
+                "Runs on GitHub Actions (.github/workflows/watch.yml), polling every 30 s;\n"
+                "a watchdog workflow restarts it if it stalls.\n"
                 "Steps: poll /night-chart-status -> when active open /questionData in headless Chromium ->\n"
                 "dump chart-library data, SVG/DOM data, hover tooltips and JSON responses -> read exact values\n"
                 "-> write report.json -> commit -> POST permalink to the grader.\n"
