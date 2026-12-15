@@ -7,8 +7,8 @@ Everything about the unattended watcher for the GA6 question **“The chart with
 > (prints status, log cadence, runs, watchdog, Pages build, secrets, and a verdict)
 
 - **Repo:** https://github.com/24f2002887/ga6-night-chart
-- **Dashboard:** https://jaismeen24.in/ga6-night-chart/ (`https://24f2002887.github.io/ga6-night-chart/` redirects here)
-- **Closes:** 2026-12-20 23:59:59 IST (18:29:59 UTC)
+- **Dashboard:** https://24f2002887.github.io/ga6-night-chart/ (`https://24f2002887.github.io/ga6-night-chart/` redirects here)
+- **Closes:** 2026-12-20f 23:59:59 IST (18:29:59 UTC)
 
 ---
 
