@@ -6,7 +6,7 @@
 set -uo pipefail
 
 REPO="${REPO:-24f2002887/ga6-night-chart}"
-PAGE_URL="${PAGE_URL:-https://jaismeen24.in/ga6-night-chart/}"
+PAGE_URL="${PAGE_URL:-https://24f2002887.github.io/ga6-night-chart/}"
 RAW="https://raw.githubusercontent.com/$REPO/main"
 CLOSE_IST="2026-12-20 23:59:59 +0530"
 
