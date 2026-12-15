@@ -6,8 +6,8 @@ Everything about the unattended watcher for the GA6 question **“The chart with
 > **One command checks everything:** `bash check.sh`
 > (prints status, log cadence, runs, watchdog, Pages build, secrets, and a verdict)
 
-- **Repo:** https://github.com/22f2000145/ga6-night-chart
-- **Dashboard:** https://atul1226.in/ga6-night-chart/ (`https://22f2000145.github.io/ga6-night-chart/` redirects here)
+- **Repo:** https://github.com/24f2002887/ga6-night-chart
+- **Dashboard:** https://jaismeen24.in/ga6-night-chart/ (`https://24f2002887.github.io/ga6-night-chart/` redirects here)
 - **Closes:** 2026-12-20 23:59:59 IST (18:29:59 UTC)
 
 ---
@@ -132,42 +132,6 @@ change what was graded.
 - **Public repo contains:** code, logs, status, and `report.json` only — no credentials.
 - **Rotation:** see §10.
 
-## 8. Command cheat sheet
-
-```bash
-# one-command health report
-bash check.sh
-
-# latest runs
-gh run list  --repo 22f2000145/ga6-night-chart --limit 5
-
-# full log of a run
-gh run view <run-id> --repo 22f2000145/ga6-night-chart --log
-
-# a run's steps/status
-gh run view <run-id> --repo 22f2000145/ga6-night-chart
-
-# trigger a watcher run now
-gh workflow run watch.yml --repo 22f2000145/ga6-night-chart
-
-# trigger a short test (60 s)
-gh workflow run watch.yml --repo 22f2000145/ga6-night-chart -f poll_seconds=60
-
-# force the watchdog to dispatch (test)
-gh workflow run watchdog.yml --repo 22f2000145/ga6-night-chart -f stale_seconds=0
-
-# stop / restart everything
-gh workflow disable watch.yml   --repo 22f2000145/ga6-night-chart
-gh workflow enable  watch.yml   --repo 22f2000145/ga6-night-chart
-gh run cancel <run-id>          --repo 22f2000145/ga6-night-chart
-
-# live files
-curl -s https://raw.githubusercontent.com/22f2000145/ga6-night-chart/main/status.json
-curl -s https://raw.githubusercontent.com/22f2000145/ga6-night-chart/main/logs.txt | tail
-
-# secrets (names only)
-gh secret list --repo 22f2000145/ga6-night-chart
-```
 
 ## 9. Troubleshooting
 
@@ -195,12 +159,12 @@ print(urllib.parse.urlencode({
   "questionId": "q-night-chart-server",
 }))
 EOF
-gh workflow run watch.yml --repo 22f2000145/ga6-night-chart
+gh workflow run watch.yml --repo 24f2002887/ga6-night-chart
 ```
 
 **`GEMINI_API_KEY`** (free tier, https://aistudio.google.com/apikey):
 ```bash
-gh secret set GEMINI_API_KEY --repo 22f2000145/ga6-night-chart   # paste at prompt
+gh secret set GEMINI_API_KEY --repo 24f2002887/ga6-night-chart   # paste at prompt
 ```
 Secrets are read at job start — no code change or restart needed.
 
@@ -213,14 +177,6 @@ Secrets are read at job start — no code change or restart needed.
 | Gemini | only when direct parsing fails; a few requests/day worst case | free tier (~10 RPM / ~1,500 RPD) |
 | Storage | `logs.txt` ≤ 60k lines (~12 days) | negligible |
 
-## 12. After GA6 closes (2026-12-20 23:59 IST)
-
-```bash
-gh workflow disable watch.yml    --repo 22f2000145/ga6-night-chart
-gh workflow disable watchdog.yml --repo 22f2000145/ga6-night-chart
-gh secret delete GEMINI_API_KEY  --repo 22f2000145/ga6-night-chart
-```
-The watchdog already goes idle automatically at the close date; disabling is for tidiness.
 
 ## 13. Verified behaviour (2026-12-12)
 
